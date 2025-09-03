@@ -1,0 +1,518 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Comprehensive reset to eliminate browser defaults */
+* {
+  box-sizing: border-box;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+#root {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  min-height: 100% !important;
+}
+
+@layer base {
+  /**
+   * Tailwind CSS theme
+   * tailwind.config.ts expects the following color variables to be expressed as HSL values.
+   * A different format will require also updating the theme in tailwind.config.ts.
+  */
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 348 83% 47%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 348 25% 95%;
+    --secondary-foreground: 348 83% 47%;
+
+    --muted: 348 15% 96%;
+    --muted-foreground: 348 25% 45%;
+
+    --accent: 348 45% 88%;
+    --accent-foreground: 348 83% 47%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 348 25% 91%;
+    --input: 348 25% 91%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 348 83% 47%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 348 25% 15%;
+    --secondary-foreground: 348 83% 80%;
+
+    --muted: 348 15% 17%;
+    --muted-foreground: 348 25% 65%;
+
+    --accent: 348 45% 25%;
+    --accent-foreground: 348 83% 80%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 348 25% 17%;
+    --input: 348 25% 17%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background-color: #600b08 !important;
+  }
+
+  body {
+    background-color: #600b08 !important;
+    color: #EDE8D0;
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    touch-action: manipulation; /* Better touch handling on mobile */
+    -webkit-overflow-scrolling: touch; /* Enable smooth scrolling on iOS */
+    -webkit-text-size-adjust: 100%; /* Prevent text scaling on mobile */
+  }
+
+  #root {
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    touch-action: manipulation; /* Better touch handling */
+    -webkit-user-select: none; /* Prevent text selection on touch */
+    user-select: none;
+    position: relative;
+    background-color: #600b08 !important;
+  }
+
+  /* Enhanced scroll snap for main sections with smooth transitions */
+  .scroll-snap-section {
+    scroll-snap-align: start;
+    scroll-snap-stop: always;
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    transform-origin: center;
+    will-change: transform, opacity;
+  }
+
+  /* Smooth gradient transitions between sections */
+  .gradient-transition {
+    background-attachment: fixed;
+    background-size: 200% 200%;
+    animation: gradientShift 20s ease infinite;
+  }
+
+  @keyframes gradientShift {
+    0% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+    100% {
+      background-position: 0% 50%;
+    }
+  }
+
+  /* Refined diagonal gradients using #600b08 and complementary shades */
+  .bg-theme-gradient-diplomatic {
+    background: linear-gradient(135deg,
+      #f8f4f3 0%,
+      #ede0dd 35%,
+      #e2cdc8 70%,
+      #d6bab3 100%
+    );
+  }
+
+  .bg-theme-gradient-venue {
+    background: linear-gradient(45deg,
+      #600b08 0%,
+      #8b1e16 25%,
+      #b83429 50%,
+      #d6bab3 75%,
+      #f0e6e4 100%
+    );
+  }
+
+
+  /* Parallax and depth effects for sections */
+  .section-depth {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .section-depth::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(96, 11, 8, 0.1) 20%,
+      rgba(96, 11, 8, 0.3) 50%,
+      rgba(96, 11, 8, 0.1) 80%,
+      transparent 100%
+    );
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%, 100% {
+      opacity: 0.3;
+      transform: translateX(-100%);
+    }
+    50% {
+      opacity: 0.7;
+      transform: translateX(100%);
+    }
+  }
+
+  /* Enhanced text effects for readability on gradient backgrounds */
+  .text-enhanced-contrast {
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    color: #EDE8D0;
+  }
+
+  .text-enhanced-contrast:hover {
+    text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+    transform: translateY(-1px);
+    color: #EDE8D0;
+  }
+
+  /* Morphing effects during scroll */
+  @supports (scroll-timeline: works) {
+    .scroll-snap-section {
+      animation: morphOnScroll linear;
+      animation-timeline: scroll();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+
+  @keyframes morphOnScroll {
+    0% {
+      transform: scale(0.95) translateY(20px);
+      opacity: 0.8;
+    }
+    10% {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+    90% {
+      transform: scale(1) translateY(0);
+      opacity: 1;
+    }
+    100% {
+      transform: scale(0.95) translateY(-20px);
+      opacity: 0.8;
+    }
+  }
+
+  /* Intersection observer fallback for older browsers */
+  .scroll-snap-section.visible {
+    transform: scale(1) translateY(0);
+    opacity: 1;
+  }
+
+  .scroll-snap-section:not(.visible) {
+    transform: scale(0.95) translateY(20px);
+    opacity: 0.8;
+  }
+
+  /* Smooth scroll container */
+  html {
+    scroll-timeline: --page-scroll block;
+  }
+
+  /* Enhanced smooth scrolling for better performance */
+  * {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer utilities {
+  .bg-cherry-gradient {
+    background: linear-gradient(
+      135deg,
+      #600b08 0%,
+      #4a0906 25%,
+      #3d0705 50%,
+      #300503 100%
+    );
+  }
+
+  .bg-cherry-gradient-light {
+    background: linear-gradient(
+      135deg,
+      #f5f1f1 0%,
+      #ede6e6 25%,
+      #e0d1d1 50%,
+      #d4bdbd 100%
+    );
+  }
+
+  .text-cherry-gradient {
+    color: #EDE8D0;
+  }
+
+  /* Ensure all text elements use the custom font color */
+  * {
+    color: inherit;
+  }
+
+  h1, h2, h3, h4, h5, h6, p, span, div, a, li, td, th, label, button {
+    color: #EDE8D0;
+  }
+
+  /* Mobile-friendly touch handling */
+  .touch-none {
+    touch-action: manipulation;
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+  }
+
+  /* Smooth transforms for mobile */
+  .mobile-smooth {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    -webkit-perspective: 1000px;
+    perspective: 1000px;
+    will-change: transform;
+  }
+
+  /* Fix for Chrome mobile viewport issues */
+  @supports (-webkit-touch-callout: none) {
+    .mobile-vh-fix {
+      height: -webkit-fill-available;
+    }
+  }
+
+  /* Chrome mobile specific fixes */
+  @media screen and (max-width: 768px) {
+    html,
+    body,
+    #root {
+      min-height: -webkit-fill-available;
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    /* Fix for very small screens */
+    @media screen and (max-width: 375px) {
+      .text-3xl {
+        font-size: 1.5rem;
+        line-height: 2rem;
+      }
+      .text-4xl {
+        font-size: 1.875rem;
+        line-height: 2.25rem;
+      }
+    }
+
+    /* Better spacing for mobile */
+    .mobile-spacing {
+      padding-left: 0.75rem;
+      padding-right: 0.75rem;
+    }
+
+    /* Safe area insets for notched devices */
+    .safe-area-top {
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .safe-area-bottom {
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    /* Prevent zoom on input focus */
+    input,
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+
+  /* Custom color utilities for #600b08 theme */
+  .bg-theme-light {
+    background-color: #f8f3f2;
+  }
+
+  .bg-theme-lighter {
+    background-color: #e8d5d3;
+  }
+
+  .bg-theme-medium {
+    background-color: #c1493e;
+  }
+
+  .bg-theme-base {
+    background-color: #600b08;
+  }
+
+  .text-theme-light {
+    color: #f8f3f2;
+  }
+
+  .text-theme-lighter {
+    color: #e8d5d3;
+  }
+
+  .text-theme-medium {
+    color: #c1493e;
+  }
+
+  .text-theme-base {
+    color: #600b08;
+  }
+
+  /* Safari iOS fixes */
+  @supports (-webkit-appearance: none) {
+    .ios-fix {
+      -webkit-appearance: none;
+      -webkit-touch-callout: none;
+    }
+  }
+
+  /* Samsung Internet Browser fixes */
+  @media screen and (-webkit-min-device-pixel-ratio: 1) {
+    .samsung-touch-fix {
+      touch-action: pan-y;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Better touch responsiveness for Samsung */
+    .samsung-scroll {
+      -webkit-overflow-scrolling: auto;
+      scroll-behavior: auto;
+    }
+  }
+
+  /* Address bar hiding for mobile */
+  .address-bar-hider {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 1px;
+    height: 101vh;
+    overflow-y: scroll;
+    overflow-x: hidden;
+    z-index: -1;
+    opacity: 0;
+    pointer-events: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .address-bar-content {
+    height: 102vh;
+    width: 1px;
+  }
+
+  /* Force address bar hiding on mobile */
+  @media screen and (max-width: 768px) {
+    .mobile-fullscreen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+    }
+
+    /* Ensure content fills available space when address bar is hidden */
+    .content-when-hidden {
+      height: 100vh;
+      height: 100dvh;
+      min-height: -webkit-fill-available;
+    }
+  }
+}
